@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Baita Lo Buc - Casa Vacanze in Val Varaita</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Baita Lo Buc, casa vacanze autentica in Val Varaita, a Frassino (CN). Camino e stufa a legna, terrazzo recintato, Wi-Fi, max 6 persone. Prenotazione diretta senza commissioni.">
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --primary: #4a3a2a;
+      --accent: #b8864a;
+      --text: #2b241c;
+      --light: #ffffff;
+      --danger: #b00020;
+      --ok: #2e7d32;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    header {
+      background: linear-gradient(135deg, #32251a, #5b4431);
+      color: var(--light);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      opacity: 0.9;
+    }
+    .nav-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+    h1, h2, h3 {
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+    h1 {
+      font-size: 1.9rem;
+    }
+    h2 {
+      font-size: 1.4rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin-bottom: 16px;
+    }
+    p {
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.21);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .hero-title {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      font-size: 0.98rem;
+      max-width: 30rem;
+      opacity: 0.95;
+      margin-bottom: 16px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.4);
+      opacity: 0.9;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--light);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 7px 14px;
+      border: 1px solid rgba(255,255,255,0.5);
+      background: transparent;
+      color: var(--light);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .hero-photo {
+      background: radial-gradient(circle at top, #fefefe, #e4dbcf);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5a4a3a;
+    }
+    .hero-photo strong { display: block; margin-bottom: 4px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--light);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      font-size: 0.95rem;
+    }
+    .chip {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #e0d6c9;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    ul {
+      margin-left: 16px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    li { margin-bottom: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e3dbcf;
+      text-align: left;
+    }
+    th {
+      background: #f0e7da;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .badge-ok {
+      color: var(--ok);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .badge-warn {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .calculator-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    label {
+      font-size: 0.85rem;
+      color: #5b4b3d;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #d1c5b6;
+      font-size: 0.88rem;
+      background: #faf7f2;
+    }
+    input[type="number"]:focus, select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .result-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .result-label { color: #5b4b3d; }
+    .result-value { font-weight: 600; }
+
+    .note {
+      font-size: 0.78rem;
+      color: #6d5e50;
+      margin-top: 6px;
+    }
+    .whatsapp-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #25D366;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid #ddd0c2;
+      padding: 18px 16px 26px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #7c6f63;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      header { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="logo">BAITA LO BUC</div>
+    <nav class="nav-links">
+      <a href="#baita">La baita</a>
+      <a href="#prezzi">Prezzi</a>
+      <a href="#preventivo">Preventivo</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">
+        <span>Val Varaita · Frassino (CN) · 1230 m</span>
+      </div>
+      <h1 class="hero-title">Baita Lo Buc · Casa vacanze in Val Varaita</h1>
+      <p class="hero-subtitle">
+        Rifugio autentico di montagna con camino e stufa a legna, terrazzo recintato e Wi‑Fi.
+        Perfetta per famiglie, coppie e piccoli gruppi fino a 6 persone che cercano quiete, natura e aria pulita.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Max 6 ospiti</span>
+        <span class="tag">Camino & stufa a legna</span>
+        <span class="tag">Terrazzo recintato</span>
+        <span class="tag">Wi‑Fi</span>
+        <span class="tag">Check‑in autonomo</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#preventivo" class="btn-primary">
+          Calcola un preventivo
+        </a>
+        <a href="#contatti" class="btn-ghost">
+          Prenota senza commissioni
+        </a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <!-- Qui potrai inserire una vera foto in seguito -->
+      <div>
+        <strong>Qui la foto principale della baita</strong>
+        <span>Esterno della baita con vista montagna, terrazzo recintato e, se possibile, un accenno del contesto circostante.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA BAITA -->
+  <section id="baita">
+    <h2>La baita</h2>
+    <div class="grid-2">
+      <div>
+        <p>
+          Baita Lo Buc si trova a Frassino, in Val Varaita, in una zona tranquilla fuori dalla borgata,
+          con altre baite nelle vicinanze e sentieri che partono a pochi passi da casa.
+          È il luogo ideale per staccare dalla routine e vivere la montagna in modo autentico.
+        </p>
+        <p>
+          L’alloggio può ospitare fino a <strong>6 persone</strong> ed è perfetto per famiglie,
+          coppie e piccoli gruppi che cercano quiete, natura e privacy.
+        </p>
+        <p><strong>Dotazioni principali:</strong></p>
+        <ul>
+          <li>Camino a legna e stufa a legna</li>
+          <li>Wi‑Fi</li>
+          <li>Terrazzo recintato</li>
+          <li>Cucina attrezzata</li>
+          <li>Bagno con doccia</li>
+          <li>Posto auto nelle immediate vicinanze</li>
+          <li>Acqua di sorgente a pochi passi</li>
+          <li>Check‑in autonomo con cassetta a combinazione</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ideale per chi</h3>
+        <span class="chip">Famiglie</span>
+        <span class="chip">Coppie</span>
+        <span class="chip">Amanti del silenzio</span>
+        <span class="chip">Escursionisti</span>
+        <span class="chip">Smart working in montagna</span>
+        <p style="margin-top:10px;">
+          Non è adatta a chi cerca feste, musica alta o vita notturna:
+          la baita si trova in un contesto di quiete, che vogliamo rispettare.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREZZI -->
+  <section id="prezzi">
+    <h2>Listino prezzi</h2>
+    <div class="grid-2">
+      <div>
+        <table>
+          <thead>
+            <tr>
+              <th>Stagione</th>
+              <th>Periodo indicativo</th>
+              <th>Prezzo notte (fino a 2 ospiti)</th>
+              <th>Supplemento ospite extra</th>
+              <th>Prezzo per 6 ospiti</th>
+              <th>Soggiorno minimo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BASSA STAGIONE</td>
+              <td>Aprile–giugno (esclusi ponti), settembre–novembre</td>
+              <td>€ 90</td>
+              <td>+ € 15 / notte (3ª–6ª persona)</td>
+              <td>€ 150 / notte</td>
+              <td>2 notti</td>
+            </tr>
+            <tr>
+              <td>MEDIA STAGIONE</td>
+              <td>Luglio, ponti minori</td>
+              <td>€ 120</td>
+              <td>+ € 15 / notte (3ª–6ª persona)</td>
+              <td>€ 180 / notte</td>
+              <td>3 notti</td>
+            </tr>
+            <tr>
+              <td>ALTA STAGIONE</td>
+              <td>Agosto, Natale, Capodanno, Pasqua</td>
+              <td>€ 160</td>
+              <td>+ € 15 / notte (3ª–6ª persona)</td>
+              <td>€ 220 / notte</td>
+              <td>5–7 notti</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          Il listino è indicativo e può variare in base a periodo, durata e numero di ospiti.
+          Per un preventivo preciso utilizza il calcolatore o scrivici direttamente.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Costi extra</h3>
+        <ul>
+          <li><strong>Pulizia finale:</strong> € 70 (una tantum)</li>
+          <li><strong>Cauzione:</strong> € 300 (restituita dopo il check‑out, salvo danni/regole)</li>
+          <li><strong>Animali:</strong> su richiesta (+ € 30 a soggiorno, se ammessi)</li>
+        </ul>
+        <p class="note">
+          La cauzione viene incassata prima del soggiorno o al check‑in e restituita dopo il controllo finale.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVENTIVO -->
+  <section id="preventivo">
+    <h2>Calcola un preventivo indicativo</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="calculator-row">
+          <label for="ospiti">Numero ospiti (max 6)</label>
+          <input type="number" id="ospiti" min="1" max="6" value="2">
+        </div>
+        <div class="calculator-row">
+          <label for="notti">Numero notti</label>
+          <input type="number" id="notti" min="1" value="3">
+        </div>
+        <div class="calculator-row">
+          <label for="stagione">Stagione</label>
+          <select id="stagione">
+            <option value="">Seleziona la stagione</option>
+            <option value="BASSA">BASSA STAGIONE</option>
+            <option value="MEDIA">MEDIA STAGIONE</option>
+            <option value="ALTA">ALTA STAGIONE</option>
+          </select>
+        </div>
+        <hr style="margin:12px 0; border:none; border-top:1px solid #e0d6c9;">
+        <div id="msg-stagione" class="note"></div>
+        <div class="result-line">
+          <span class="result-label">Prezzo per notte:</span>
+          <span class="result-value" id="res-prezzo-notte">-</span>
+        </div>
+        <div class="result-line">
+          <span class="result-label">Importo soggiorno:</span>
+          <span class="result-value" id="res-soggiorno">-</span>
+        </div>
+        <div class="result-line">
+          <span class="result-label">Pulizia finale:</span>
+          <span class="result-value" id="res-pulizia">€ 70</span>
+        </div>
+        <div class="result-line">
+          <span class="result-label">Totale indicativo:</span>
+          <span class="result-value" id="res-totale">-</span>
+        </div>
+        <div id="msg-minimo" class="note"></div>
+      </div>
+      <div>
+        <p>
+          Il calcolatore ti dà un’idea del costo totale. Il preventivo definitivo viene sempre
+          confermato via messaggio, in base a:
+        </p>
+        <ul>
+          <li>periodo esatto</li>
+          <li>numero effettivo di ospiti</li>
+          <li>eventuali offerte o promozioni</li>
+        </ul>
+        <p>
+          Per confermare una richiesta ti chiediamo:
+        </p>
+        <ul>
+          <li>numero reale di ospiti (adulti e bambini)</li>
+          <li>accettazione del regolamento della casa</li>
+          <li>firma del contratto di locazione turistica</li>
+          <li>acconto e cauzione</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section id="contatti">
+    <h2>Prenotazioni e contatti</h2>
+    <div class="grid-2">
+      <div>
+        <p>
+          Per verificare le disponibilità, ricevere un preventivo personalizzato o prenotare
+          il tuo soggiorno a Baita Lo Buc, puoi contattarci direttamente:
+        </p>
+        <div class="whatsapp-box">
+          <a class="btn-wa" id="wa-link" href="#" target="_blank" rel="noopener">
+            Scrivici su WhatsApp
+          </a>
+          <span style="font-size:0.85rem;">
+            oppure scrivi una mail a: <strong>tuoindirizzo@example.com</strong>
+          </span>
+        </div>
+        <p class="note">
+          Nel messaggio indica:
+          date di arrivo e partenza, numero di ospiti (adulti e bambini),
+          eventuali esigenze particolari.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Messaggio precompilato</h3>
+        <p style="font-size:0.9rem; margin-bottom:8px;">Puoi copiare e incollare questo testo:</p>
+        <p style="font-size:0.85rem; background:#f7f2ea; padding:8px 10px; border-radius:8px;">
+          Buongiorno, vorrei informazioni per Baita Lo Buc a Frassino.<br>
+          Date: [inserisci date]<br>
+          Numero ospiti: [adulti + bambini]<br>
+          Scopo del soggiorno: relax / escursioni / smart working.<br>
+          Ho visto il sito e vorrei un preventivo e le modalità di prenotazione. Grazie.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Baita Lo Buc · Frassino (CN) · Val Varaita · Questo sito non applica commissioni di piattaforma.<br>
+  I prezzi indicati sono orientativi e soggetti a conferma.
+</footer>
+
+<script>
+  // CONFIGURAZIONE BASE
+  const LISTINO = {
+    BASSA: { base: 90, extra: 15, minimo: 2 },
+    MEDIA: { base: 120, extra: 15, minimo: 3 },
+    ALTA:  { base: 160, extra: 15, minimo: 5 }
+  };
+  const PULIZIA = 70;
+
+  const elOspiti = document.getElementById('ospiti');
+  const elNotti = document.getElementById('notti');
+  const elStagione = document.getElementById('stagione');
+  const resPrezzoNotte = document.getElementById('res-prezzo-notte');
+  const resSoggiorno = document.getElementById('res-soggiorno');
+  const resTotale = document.getElementById('res-totale');
+  const msgMinimo = document.getElementById('msg-minimo');
+  const msgStagione = document.getElementById('msg-stagione');
+
+  function formatEuro(val) {
+    return "€ " + val.toFixed(0);
+  }
+
+  function calcola() {
+    const ospiti = parseInt(elOspiti.value, 10);
+    const notti = parseInt(elNotti.value, 10);
+    const stagioneKey = elStagione.value;
+
+    if (!stagioneKey || !LISTINO[stagioneKey]) {
+      resPrezzoNotte.textContent = "-";
+      resSoggiorno.textContent = "-";
+      resTotale.textContent = "-";
+      msgMinimo.textContent = "";
+      msgStagione.textContent = "Seleziona una stagione per ottenere il preventivo.";
+      msgStagione.className = "note badge-warn";
+      return;
+    }
+
+    msgStagione.textContent = "";
+    msgStagione.className = "note";
+
+    const stag = LISTINO[stagioneKey];
+
+    if (isNaN(ospiti) || isNaN(notti) || ospiti < 1 || ospiti > 6 || notti < 1) {
+      resPrezzoNotte.textContent = "-";
+      resSoggiorno.textContent = "-";
+      resTotale.textContent = "-";
+      msgMinimo.textContent = "";
+      return;
+    }
+
+    let prezzoNotte = stag.base;
+    if (ospiti > 2) {
+      prezzoNotte += (ospiti - 2) * stag.extra;
+    }
+
+    const importoSoggiorno = prezzoNotte * notti;
+    const totale = importoSoggiorno + PULIZIA;
+
+    resPrezzoNotte.textContent = formatEuro(prezzoNotte);
+    resSoggiorno.textContent = formatEuro(importoSoggiorno);
+    resTotale.textContent = formatEuro(totale);
+
+    if (notti < stag.minimo) {
+      msgMinimo.textContent = "❌ Notti insufficienti per questa stagione. Minimo: " + stag.minimo + " notti.";
+      msgMinimo.className = "note badge-warn";
+      resTotale.textContent = "—";
+    } else {
+      msgMinimo.textContent = "✅ Soggiorno valido per questa stagione (minimo " + stag.minimo + " notti).";
+      msgMinimo.className = "note badge-ok";
+    }
+  }
+
+  elOspiti.addEventListener('input', calcola);
+  elNotti.addEventListener('input', calcola);
+  elStagione.addEventListener('change', calcola);
+  calcola();
+
+  // LINK WHATSAPP – SOSTITUISCI CON IL TUO NUMERO
+  const waLink = document.getElementById('wa-link');
+  const telefono = "39XXXXXXXXXX"; // <-- QUI METTI IL TUO NUMERO (senza +, con prefisso)
+  const testo = encodeURIComponent("Buongiorno, ho visto il sito di Baita Lo Buc e vorrei informazioni per un soggiorno.");
+  waLink.href = "https://wa.me/" + telefono + "?text=" + testo;
+</script>
+
+</body>
+</html>
